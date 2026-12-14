@@ -274,7 +274,7 @@ main>section:last-child,main>div:last-child{margin-bottom:0}
 dialog.promo{border:0;padding:0;background:transparent;overflow:visible;max-width:none;max-height:none}
 dialog.promo::backdrop{background:rgba(0,0,0,.65)}
 dialog.promo:focus{outline:none}
-.promo-box{position:relative;border-radius:12px;height:50vh;aspect-ratio:3/2;max-width:92vw;max-height:calc(92vw * 2 / 3);background:#fff;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.promo-box{position:relative;border-radius:12px;width:min(92vw,var(--promo-w,1100px));aspect-ratio:var(--promo-ratio,3/2);background:#fff;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45)}
 .promo-slide{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
 .promo-slide.on{opacity:1}
 .promo-img{object-fit:contain}
