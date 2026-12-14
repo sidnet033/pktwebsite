@@ -13,7 +13,7 @@ export const pt: Dict = {
       decline: "Recusar",
       accept: "Aceitar",
     },
-    promo: { label: "Últimas notícias da Pai Kane Transformers", close: "Fechar", prev: "Anterior", next: "Seguinte", item: "Mostrar item", alts: ["Encontre a Pai Kane Transformers no Pavilhão da Índia, MSV Brno 2026, de 6 a 9 de outubro, Pavilhão V, Stand 126"] },
+    promo: { label: "Últimas notícias da Pai Kane Transformers", close: "Fechar", prev: "Anterior", next: "Seguinte", item: "Mostrar item", alts: ["Encontre a Pai Kane Transformers na ELECRAMA 2027, de 20 a 24 de fevereiro de 2027, India Expo Mart, Greater Noida, Delhi NCR. Pavilhão 14-15, Stand H15-C40"] },
     quote: {
       title: "Pedir orçamento",
       note: "A nossa equipa comercial responde no prazo de um dia útil.",
