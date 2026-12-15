@@ -404,7 +404,7 @@ h1,h2,h3{overflow-wrap:break-word}
 .s-foot .fb p+p{margin-top:12px}
 .s-foot .fb p .lbl{display:block;color:var(--ink);font-size:.85rem}
 
-/* ---------- downloads ---------- */
+/* ---------- documents (Gallery page) ---------- */
 .dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .dcard{display:flex;flex-direction:column;gap:14px}
 .dthumb{position:relative;display:block;aspect-ratio:4/3;background:var(--grey);border-radius:12px;overflow:hidden}
@@ -413,3 +413,20 @@ h1,h2,h3{overflow-wrap:break-word}
 .dname{font-weight:500;font-size:clamp(1.4rem,2.2vw,1.9rem);line-height:1.1;letter-spacing:-.03em}
 .dmeta{color:var(--soft);font-size:.85rem}
 @media (max-width:900px){.dgrid{grid-template-columns:1fr}}
+
+/* ---------- gallery: video ---------- */
+.yt{width:100%;max-width:1100px;margin-inline:auto;display:flex;flex-direction:column;gap:14px}
+.gal-video .ef-h2{text-align:center}
+.yt-frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.yt-holder,.yt-holder iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-poster{position:absolute;inset:0;display:block;border:0;padding:0;background:#000;cursor:pointer}
+.yt-poster img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.yt-poster:hover img{transform:scale(1.03)}
+.yt-playicon{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--ink);display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35);transition:transform .2s}
+.yt-playicon svg{width:34px;height:34px;margin-left:4px}
+.yt-poster:hover .yt-playicon{transform:scale(1.08)}
+.yt-spin{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:yt-spin .9s linear infinite}
+@keyframes yt-spin{to{transform:rotate(360deg)}}
+.dgrid{margin-top:8px}
+@media (max-width:900px){.yt-playicon{width:68px;height:68px;margin:-34px 0 0 -34px}.yt-playicon svg{width:28px;height:28px}}
+section[id]{scroll-margin-top:96px} /* jump links (#downloads, #portfolio, #where...) stop below the sticky header */
