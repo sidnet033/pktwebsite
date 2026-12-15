@@ -414,8 +414,9 @@ h1,h2,h3{overflow-wrap:break-word}
 .dmeta{color:var(--soft);font-size:.85rem}
 @media (max-width:900px){.dgrid{grid-template-columns:1fr}}
 
-/* ---------- gallery: video and LinkedIn ---------- */
-.yt{max-width:1100px;display:flex;flex-direction:column;gap:14px}
+/* ---------- gallery: video ---------- */
+.yt{width:100%;max-width:1100px;margin-inline:auto;display:flex;flex-direction:column;gap:14px}
+.gal-video .ef-h2{text-align:center}
 .yt-frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
 .yt-holder,.yt-holder iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .yt-poster{position:absolute;inset:0;display:block;border:0;padding:0;background:#000;cursor:pointer}
@@ -427,17 +428,5 @@ h1,h2,h3{overflow-wrap:break-word}
 .yt-spin{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:yt-spin .9s linear infinite}
 @keyframes yt-spin{to{transform:rotate(360deg)}}
 .dgrid{margin-top:8px}
-/* LinkedIn posts: sideways-scrolling strip */
-.li-feed{display:flex;flex-direction:column;gap:16px;min-width:0}
-.li-top{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
-.li-ask{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.li-arrows{display:flex;gap:8px;margin-left:auto}
-.li-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:#fff;color:var(--ink);font-size:1.6rem;line-height:1;cursor:pointer;padding:0 0 3px}
-.li-arrow:hover{background:var(--ink);color:#fff}
-.li-strip{display:flex;align-items:flex-start;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin;overscroll-behavior-x:contain}
-.li-strip:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.li-card{flex:0 0 min(504px,86vw);scroll-snap-align:start;background:#fff;border-radius:12px;overflow:hidden;position:relative}
-.li-card iframe{display:block;width:100%;height:100%;border:0}
-.li-ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-weight:500;background:#fff}
 @media (max-width:900px){.yt-playicon{width:68px;height:68px;margin:-34px 0 0 -34px}.yt-playicon svg{width:28px;height:28px}}
 section[id]{scroll-margin-top:96px} /* jump links (#downloads, #portfolio, #where...) stop below the sticky header */

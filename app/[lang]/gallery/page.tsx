@@ -2,12 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { LinkedInFeed } from "@/components/LinkedInFeed";
 import { YouTubePlayer } from "@/components/YouTubePlayer";
 import { HTML_LANG } from "@/lib/i18n";
 import { fill, getDict } from "@/lib/i18n/dict";
 import { getLang, pageMeta } from "@/lib/i18n/server";
-import { linkedInPosts } from "@/lib/linkedin";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -31,7 +29,6 @@ export default async function Gallery({ params }: Props) {
   const lang = await getLang(params);
   const t = getDict(lang).pages.gallery;
   const v = t.video;
-  const posts = linkedInPosts();
   const mb = new Intl.NumberFormat(HTML_LANG[lang], { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   return (
     <>
@@ -40,23 +37,16 @@ export default async function Gallery({ params }: Props) {
         <p className="ph-lead">{t.lead}</p>
       </section>
 
-      <section className="ef-sec" id="video" style={{ paddingTop: 0 }}>
+      <section className="ef-sec gal-video" id="video" style={{ paddingTop: 0 }}>
         <h2 className="ef-h2">{t.videoTitle}</h2>
         <YouTubePlayer
           videoId={VIDEO.id}
           poster={VIDEO.poster}
           posterAlt={fill(v.posterAlt, { name: v.name })}
           htmlLang={HTML_LANG[lang]}
-          labels={{ watch: fill(v.watch, { name: v.name }), note: v.note, error: v.error, youtube: v.youtube }}
+          labels={{ watch: fill(v.watch, { name: v.name }), error: v.error, youtube: v.youtube }}
         />
       </section>
-
-      {posts.length > 0 && (
-        <section className="ef-sec muted" id="news">
-          <h2 className="ef-h2">{t.newsTitle}</h2>
-          <LinkedInFeed posts={posts} labels={t.news} />
-        </section>
-      )}
 
       <section className="ef-sec" id="downloads">
         <h2 className="ef-h2">{t.docsTitle}</h2>
