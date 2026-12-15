@@ -41,7 +41,6 @@ function loadYouTubeApi(): Promise<void> {
 
 export type YouTubeLabels = {
   watch: string; // aria-label of the cover button, e.g. "Play video: Title"
-  note: string;
   error: string;
   youtube: string;
 };
@@ -94,10 +93,8 @@ export function YouTubePlayer({ videoId, poster, posterAlt, htmlLang, labels }: 
         )}
         {status === "loading" && <span className="yt-spin" aria-hidden />}
       </div>
-      {status === "error" ? (
+      {status === "error" && (
         <p className="err" role="alert">{labels.error} <a href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noopener noreferrer">{labels.youtube}</a></p>
-      ) : (
-        <small className="dmeta">{labels.note}</small>
       )}
     </div>
   );
