@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { lp } from "@/lib/i18n";
+import { LINKEDIN_POSTS } from "@/lib/linkedin";
 import { SITE } from "@/lib/site";
 
 export const PRIVACY_UPDATED_PT = "15 de dezembro de 2026";
@@ -58,6 +59,12 @@ export function PrivacyPt() {
         <strong>Vídeo do YouTube.</strong> A página Galeria tem um vídeo institucional alojado no YouTube. Nada é carregado a partir do YouTube ou da Google até carregar em Reproduzir. Depois disso, o vídeo é
         reproduzido no modo de privacidade melhorada do YouTube, e o YouTube (Google) pode guardar cookies ou dados semelhantes no seu dispositivo, de acordo com as suas próprias políticas.
       </p>
+      {LINKEDIN_POSTS.length > 0 && (
+        <p>
+          <strong>Publicações do LinkedIn.</strong> A página Galeria pode mostrar as nossas publicações do LinkedIn. Nada é carregado a partir do LinkedIn até carregar em &laquo;Mostrar publicações do LinkedIn&raquo;. Depois disso, o LinkedIn
+          apresenta as publicações e pode guardar cookies ou dados semelhantes no seu dispositivo, de acordo com as suas próprias políticas.
+        </p>
+      )}
       <p>
         <strong>Ligações para outros sites.</strong> As nossas páginas têm ligações para o LinkedIn e para paikane.com. Esses sites têm as suas próprias políticas de privacidade.
       </p>

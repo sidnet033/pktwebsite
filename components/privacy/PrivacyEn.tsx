@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { lp } from "@/lib/i18n";
+import { LINKEDIN_POSTS } from "@/lib/linkedin";
 import { SITE } from "@/lib/site";
 
 export const PRIVACY_UPDATED_EN = "15 December 2026";
@@ -57,6 +58,12 @@ export function PrivacyEn() {
         <strong>YouTube video.</strong> The Gallery page has a corporate video hosted on YouTube. Nothing is loaded from YouTube or Google until you press Play. After that, the video plays in YouTube&apos;s
         privacy-enhanced mode, and YouTube (Google) may store cookies or similar data on your device under its own policies.
       </p>
+      {LINKEDIN_POSTS.length > 0 && (
+        <p>
+          <strong>LinkedIn posts.</strong> The Gallery page can show our LinkedIn posts. Nothing is loaded from LinkedIn until you press &ldquo;Show LinkedIn posts&rdquo;. After that, LinkedIn shows the posts and may
+          store cookies or similar data on your device under its own policies.
+        </p>
+      )}
       <p>
         <strong>Links to other sites.</strong> Our pages link to LinkedIn and to paikane.com. Those sites have their own privacy policies.
       </p>
