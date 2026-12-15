@@ -2,7 +2,7 @@ import Link from "next/link";
 import { lp } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 
-export const PRIVACY_UPDATED_PT = "6 de outubro de 2026";
+export const PRIVACY_UPDATED_PT = "15 de dezembro de 2026";
 
 // Portuguese (Portugal) version of the Privacy & Cookies page. Keep in step with PrivacyEn.tsx.
 export function PrivacyPt() {
@@ -53,6 +53,10 @@ export function PrivacyPt() {
       </div>
       <p>
         <strong>Google Maps.</strong> O rodapé tem uma ligação &laquo;Ver no Google Maps&raquo;. Nada é carregado a partir da Google até clicar nela; abre depois num novo separador, sujeita às políticas da própria Google.
+      </p>
+      <p>
+        <strong>Vídeo do YouTube.</strong> A página Galeria tem um vídeo institucional alojado no YouTube. Nada é carregado a partir do YouTube ou da Google até carregar em Reproduzir. Depois disso, o vídeo é
+        reproduzido no modo de privacidade melhorada do YouTube, e o YouTube (Google) pode guardar cookies ou dados semelhantes no seu dispositivo, de acordo com as suas próprias políticas.
       </p>
       <p>
         <strong>Ligações para outros sites.</strong> As nossas páginas têm ligações para o LinkedIn e para paikane.com. Esses sites têm as suas próprias políticas de privacidade.

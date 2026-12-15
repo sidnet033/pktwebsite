@@ -3,9 +3,9 @@ import type { Dict } from "./en";
 // Portuguese (Portugal). Same shape as en.ts. Names of people, email addresses, phone numbers and the company name stay as they are.
 export const pt: Dict = {
   ui: {
-    nav: { main: "Principal", home: "Início", offerings: "Soluções", about: "Sobre Nós", certifications: "Certificações", downloads: "Downloads", contacts: "Contactos", quote: "Pedir orçamento", openMenu: "Abrir menu", closeMenu: "Fechar menu", language: "Idioma" },
+    nav: { main: "Principal", home: "Início", offerings: "Soluções", about: "Sobre Nós", certifications: "Certificações", gallery: "Galeria", contacts: "Contactos", quote: "Pedir orçamento", openMenu: "Abrir menu", closeMenu: "Fechar menu", language: "Idioma" },
     offeringItems: { transformers: "Transformadores", "compact-substations": "Postos de Transformação Compactos (CSS)", "lv-switchboards": "Quadros de Baixa Tensão", avrs: "Reguladores de Tensão (AVR)" },
-    footer: { registered: "Sede social", factory: "Fábrica", offerings: "Soluções", company: "Empresa", about: "Sobre Nós", certifications: "Certificações", downloads: "Downloads", contacts: "Contactos", contact: "Contacto", sales: "Vendas", service: "Assistência e suporte", careers: "Carreiras", gstin: "GSTIN", maps: "Ver no Google Maps", rights: "Todos os direitos reservados.", privacy: "Privacidade e Cookies", cookieSettings: "Definições de cookies", linkedin: "LinkedIn" },
+    footer: { registered: "Sede social", factory: "Fábrica", offerings: "Soluções", company: "Empresa", about: "Sobre Nós", certifications: "Certificações", gallery: "Galeria", contacts: "Contactos", contact: "Contacto", sales: "Vendas", service: "Assistência e suporte", careers: "Carreiras", gstin: "GSTIN", maps: "Ver no Google Maps", rights: "Todos os direitos reservados.", privacy: "Privacidade e Cookies", cookieSettings: "Definições de cookies", linkedin: "LinkedIn" },
     cookie: {
       label: "Preferências de cookies",
       text: "Utilizamos cookies para perceber como os visitantes utilizam este site, de modo a podermos melhorá-lo. Não são utilizados cookies publicitários. Pode alterar a sua escolha a qualquer momento em «Definições de cookies», no rodapé.",
@@ -59,8 +59,8 @@ export const pt: Dict = {
       about: "Sobre Nós",
       certifications: "Certificações",
       contacts: "Contactos",
-      downloads: "Downloads",
-      downloadsDescription: "Transfira a brochura e o perfil da empresa da Pai Kane Transformers (PDF).",
+      gallery: "Galeria",
+      galleryDescription: "Veja o vídeo institucional do Pai Kane Group, acompanhe as novidades no LinkedIn e transfira a brochura e o perfil da empresa (PDF).",
       contactsDescription: "Contacte a Pai Kane Transformers LLP: vendas, assistência e a nossa fábrica em Tuem, North Goa.",
       privacy: "Privacidade e Cookies",
       privacyDescription: "Como a Pai Kane Transformers LLP trata os dados pessoais e os cookies neste site.",
@@ -168,9 +168,27 @@ export const pt: Dict = {
       mail: "E-mail:",
       maps: "Google Maps ↗",
     },
-    downloads: {
-      title: "Downloads",
-      lead: "A nossa brochura e o perfil da empresa, para transferir gratuitamente.",
+    gallery: {
+      title: "Galeria",
+      lead: "O nosso vídeo institucional, novidades e documentos.",
+      videoTitle: "Vídeo institucional",
+      video: {
+        name: "Pai Kane Group | Corporate Video",
+        posterAlt: "Capa do vídeo: {name}",
+        watch: "Reproduzir vídeo: {name}",
+        play: "Reproduzir",
+        stop: "Parar",
+        replay: "Repetir",
+        controls: "Controlos do vídeo",
+        note: "Reproduzido no YouTube. Nada é carregado a partir do YouTube até carregar em Reproduzir.",
+        error: "Não foi possível carregar o vídeo.",
+        youtube: "Ver no YouTube ↗",
+      },
+      newsTitle: "Novidades no LinkedIn",
+      newsText: "As nossas publicações mais recentes, feiras e novidades de produtos estão na nossa página do LinkedIn.",
+      newsLink: "Abrir a nossa página do LinkedIn ↗",
+      docsTitle: "Downloads",
+      docsLead: "A nossa brochura e o perfil da empresa, para transferir gratuitamente.",
       download: "Transferir PDF",
       open: "Abrir num novo separador",
       coverAlt: "Capa de {name}",

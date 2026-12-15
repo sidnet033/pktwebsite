@@ -2,7 +2,7 @@ import Link from "next/link";
 import { lp } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 
-export const PRIVACY_UPDATED_EN = "6 October 2026";
+export const PRIVACY_UPDATED_EN = "15 December 2026";
 
 export function PrivacyEn() {
   const UPDATED = PRIVACY_UPDATED_EN;
@@ -52,6 +52,10 @@ export function PrivacyEn() {
       </div>
       <p>
         <strong>Google Maps.</strong> The footer has a &ldquo;View on Google Maps&rdquo; link. Nothing is loaded from Google until you click it, and it then opens in a new tab under Google&apos;s own policies.
+      </p>
+      <p>
+        <strong>YouTube video.</strong> The Gallery page has a corporate video hosted on YouTube. Nothing is loaded from YouTube or Google until you press Play. After that, the video plays in YouTube&apos;s
+        privacy-enhanced mode, and YouTube (Google) may store cookies or similar data on your device under its own policies.
       </p>
       <p>
         <strong>Links to other sites.</strong> Our pages link to LinkedIn and to paikane.com. Those sites have their own privacy policies.
