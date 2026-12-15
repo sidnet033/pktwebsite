@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PROMO } from "@/lib/promo";
 import { useI18n } from "./I18n";
@@ -61,10 +62,10 @@ export function PromoBox() {
       onClose={() => setOpen(false)}
       onClick={(e) => e.target === ref.current && ref.current?.close()}
     >
-      <div className="promo-box" aria-roledescription="carousel" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+      <div className="promo-box" style={{ "--promo-ratio": `${slides[0].width} / ${slides[0].height}`, "--promo-w": `${PROMO.width}px` } as CSSProperties} aria-roledescription="carousel" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
         {slides.map((s, k) => (
           <div key={s.src} className={`promo-slide ${k === i ? "on" : ""}`} aria-hidden={k !== i}>
-            <Image src={s.src} alt={t.alts[k] ?? s.alt} fill sizes="(max-width: 900px) 92vw, 80vh" priority={k === 0} className="promo-img" />
+            <Image src={s.src} alt={t.alts[k] ?? s.alt} fill sizes="(max-width: 1200px) 92vw, 1100px" priority={k === 0} className="promo-img" />
           </div>
         ))}
         <button type="button" className="promo-x" aria-label={t.close} onClick={() => ref.current?.close()}>

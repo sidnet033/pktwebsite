@@ -12,7 +12,7 @@ export const en = {
       decline: "Decline",
       accept: "Accept",
     },
-    promo: { label: "Latest news from Pai Kane Transformers", close: "Close", prev: "Previous", next: "Next", item: "Show item", alts: ["Meet Pai Kane Transformers at the India Pavilion, MSV Brno 2026, 6 to 9 October, Hall V Booth 126"] },
+    promo: { label: "Latest news from Pai Kane Transformers", close: "Close", prev: "Previous", next: "Next", item: "Show item", alts: ["Meet Pai Kane Transformers at ELECRAMA 2027, 20 to 24 February 2027, India Expo Mart, Greater Noida, Delhi NCR. Hall 14-15, Stall H15-C40"] },
     quote: {
       title: "Request a quote",
       note: "Our sales team replies within one working day.",
