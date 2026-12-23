@@ -65,11 +65,12 @@ export async function POST(req: Request) {
   } catch (err) {
     const e = err as { code?: string; responseCode?: number; response?: string; message?: string };
     console.error("[quote] send failed", err);
-    // Technical detail is shown on test (preview) sites only, never to real visitors.
-    const detail =
-      process.env.VERCEL_ENV === "production"
-        ? undefined
-        : [
+    // Technical detail (mail server reply, sender login) is for test sites and local development only, never for real visitors.
+    // Safe by default: only Vercel preview sites and local development show it. Any other host, such as Hostinger, does not.
+    const showDetail = process.env.VERCEL_ENV === "preview" || process.env.NODE_ENV !== "production";
+    const detail = !showDetail
+      ? undefined
+      : [
             `Mail server said: ${e.responseCode ?? ""} ${(e.response ?? e.message ?? "unknown error").replace(/\s+/g, " ").slice(0, 220)}`,
             `Sender login used: ${user} (password length seen: ${pass.length}; a Google app password is 16)`,
             hint(e),
