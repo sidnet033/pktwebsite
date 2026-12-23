@@ -1,9 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { SITE } from "@/lib/site";
 
 // Language routing. Portuguese pages live under /pt. English keeps the normal addresses (/about),
 // which are served from the internal /en folder; /en/... itself is not public and redirects to the plain address.
 export function proxy(req: NextRequest) {
-  const { pathname } = req.nextUrl;
+  const { pathname, search } = req.nextUrl;
+
+  // www.paikanetransformers.com goes to the main address (same page), so Google sees one site.
+  const apex = new URL(SITE.url).hostname;
+  const host = (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "").split(",")[0].trim().split(":")[0].toLowerCase();
+  if (host === `www.${apex}`) return NextResponse.redirect(`${SITE.url}${pathname}${search}`, 308);
 
   if (pathname === "/en" || pathname.startsWith("/en/")) {
     const url = req.nextUrl.clone();
