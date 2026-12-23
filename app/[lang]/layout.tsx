@@ -15,8 +15,11 @@ import { getLang } from "@/lib/i18n/server";
 
 const font = Inter_Tight({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-name", display: "swap" });
 
-// Google Tag Manager runs on the live site only, so test (preview) visits are not counted.
-const GTM = process.env.VERCEL_ENV === "production";
+// Google Tag Manager and Google Analytics run on the live website address only, so visits to test sites, local copies and
+// temporary addresses are not counted. The check is made in the visitor's browser, so it works the same whichever hosting
+// company serves the site (it does not depend on any hosting setting).
+const LIVE_HOST = new URL(SITE.url).hostname;
+const ON_LIVE_SITE = `(location.hostname==='${LIVE_HOST}'||location.hostname==='www.${LIVE_HOST}')`;
 
 // Only /en and /pt exist under this folder; anything else is a 404.
 export const dynamicParams = false;
@@ -51,28 +54,19 @@ export default async function RootLayout({ children, params }: { children: React
             __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}var c=null;try{c=JSON.parse(localStorage.getItem('${CONSENT_KEY}'))}catch(e){}var a=c&&c.v==='granted'&&Date.now()-c.t<${CONSENT_DAYS * 864e5}?'granted':'denied';gtag('consent','default',{analytics_storage:a,ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});`,
           }}
         />
-        {GTM && (
-          <script
-            dangerouslySetInnerHTML={{
-              // Google tag (gtag.js), loaded after the consent default above so consent is respected.
-              __html: `var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}';document.head.appendChild(g);gtag('js',new Date());gtag('config','${SITE.gaId}');`,
-            }}
-          />
-        )}
-        {GTM && (
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${SITE.gtmId}');`,
-            }}
-          />
-        )}
+        <script
+          dangerouslySetInnerHTML={{
+            // Google tag (gtag.js), loaded after the consent default above so consent is respected.
+            __html: `if(${ON_LIVE_SITE}){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}';document.head.appendChild(g);gtag('js',new Date());gtag('config','${SITE.gaId}');}`,
+          }}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(${ON_LIVE_SITE}){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${SITE.gtmId}');}`,
+          }}
+        />
       </head>
       <body>
-        {GTM && (
-          <noscript>
-            <iframe src={`https://www.googletagmanager.com/ns.html?id=${SITE.gtmId}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} />
-          </noscript>
-        )}
         <I18nProvider lang={lang} ui={ui}>
           <QuoteProvider>
             <Header lang={lang} />
